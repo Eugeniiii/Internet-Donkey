@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Home page</title>
+    <style>
+        body {
+            background: #f5f5f5;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin: 0;
+            padding: 40px 20px;
+            height: 100vh;
+        }
+        .logo {
+            max-width: 280px;
+        }
+        .title {
+            font-size: 48px;
+            margin-top: 10px;
+            color: #333;
+        }
+        .search-bar input {
+            width: 600px;
+            max-width: 90vw;
+            padding: 14px;
+            font-size: 18px;
+            border-radius: 30px;
+            border: 1px solid #ccc;
+        }
+        .shortcuts-box {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: #ffffff;
+            padding: 15px 20px;
+            border-radius: 18px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 20px;
+        }
+        .shortcut {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            width: 70px;
+        }
+        .shortcut img {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            object-fit: cover;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="search-container">
+        <img src="logo.png" alt="Internet Donkey Logo" class="logo">
+        <h1 class="title">Internet Donkey</h1>
+        <div class="search-bar">
+            <input id="search" type="text" placeholder="Search" onkeydown="onKey(event)">
+        </div>
+        <div class="shortcuts-box">
+        <a href="https://www.google.com" class="shortcut">
+            <img src="https://www.google.com/favicon.ico" alt="Google">
+            Google
+        </a>
+        <a href="https://www.youtube.com" class="shortcut">
+            <img src="https://icons.iconarchive.com/icons/carlosjj/google-jfk/128/youtube-icon.png" alt="YouTube">
+            YouTube
+        </a>
+        <a href="https://www.wikipedia.org" class="shortcut">
+            <img src="https://www.wikipedia.org/static/favicon/wikipedia.ico" alt="Wikipedia">
+            Wikipedia
+        </a>
+        <a href="https://chat.openai.com" class="shortcut">
+            <img src="https://chat.openai.com/favicon.ico" alt="ChatGPT">
+            ChatGPT
+        </a>
+    </div>
+    </div>
+
+<script>
+    function onKey(e){
+        if(e.key === 'Enter'){
+            let v = document.getElementById('search').value.trim();
+            if(!v.startsWith('http://') && !v.startsWith('https://')){
+                v = 'https://www.google.com/search?q=' + encodeURIComponent(v);
+            }
+            window.location = v;
+        }
+    }
+</script>
+</body>
+</html>
